@@ -1,0 +1,74 @@
+{
+  "selected_k": 7,
+  "why_k_7": "Seven clusters match the seven interpretable operating conditions used by the research prototype, while the k sweep documents the statistical trade-off.",
+  "silhouette_score": 0.19023363811767754,
+  "inertia": 16753.215129284967,
+  "adjusted_rand_index": 0.7235283373417706,
+  "mapped_cluster_agreement": 0.8806666666666667,
+  "label_column": "simulated_condition",
+  "cluster_distribution": {
+    "0": 69,
+    "1": 256,
+    "2": 35,
+    "3": 238,
+    "4": 152,
+    "5": 173,
+    "6": 577
+  },
+  "majority_cluster_label_map": {
+    "0": "low_water",
+    "1": "dry_soil",
+    "2": "high_humidity",
+    "3": "heat_stress",
+    "4": "high_salinity",
+    "5": "low_light",
+    "6": "normal"
+  },
+  "k_comparison": [
+    {
+      "k": 2,
+      "inertia": 26622.099689519917,
+      "silhouette_score": 0.12197084218708525
+    },
+    {
+      "k": 3,
+      "inertia": 24156.285871375367,
+      "silhouette_score": 0.143979860853764
+    },
+    {
+      "k": 4,
+      "inertia": 21757.38775069034,
+      "silhouette_score": 0.16738135038271354
+    },
+    {
+      "k": 5,
+      "inertia": 19854.347611018675,
+      "silhouette_score": 0.1691073187568978
+    },
+    {
+      "k": 6,
+      "inertia": 18156.514536277366,
+      "silhouette_score": 0.1829813155288219
+    },
+    {
+      "k": 7,
+      "inertia": 16753.215129284963,
+      "silhouette_score": 0.19023363811767754
+    },
+    {
+      "k": 8,
+      "inertia": 16236.994574804725,
+      "silhouette_score": 0.145704870555195
+    },
+    {
+      "k": 9,
+      "inertia": 15901.225248022856,
+      "silhouette_score": 0.13740318137915483
+    },
+    {
+      "k": 10,
+      "inertia": 15640.14549176286,
+      "silhouette_score": 0.13374159550343814
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+[
+  {
+    "id": "inject_sample",
+    "type": "inject",
+    "name": "Sample sensors",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "payload": "{\"temperature\":37,\"humidity\":42,\"light_lux\":12000,\"radiation\":820,\"soil_moisture\":24,\"water_level\":65,\"ec_salinity\":1.7,\"ph\":6.2,\"co2\":720,\"rack_level\":2,\"tray_position\":3,\"plant_density\":0.75,\"month\":7,\"hour\":14}",
+    "payloadType": "json",
+    "wires": [
+      [
+        "function_before"
+      ]
+    ]
+  },
+  {
+    "id": "function_before",
+    "type": "function",
+    "name": "Build API payload",
+    "func": "// Node-RED function node BEFORE HTTP request\n// This builds the payload for the vertical farming Flask API.\n\nmsg.headers = {\n    \"Content-Type\": \"application/json\"\n};\n\nmsg.payload = {\n    temperature: Number(msg.payload.temperature || 30),\n    humidity: Number(msg.payload.humidity || 60),\n    light_lux: Number(msg.payload.light_lux || 9000),\n    radiation: Number(msg.payload.radiation || 400),\n    soil_moisture: Number(msg.payload.soil_moisture || 50),\n    water_level: Number(msg.payload.water_level || 70),\n    ec_salinity: Number(msg.payload.ec_salinity || 1.7),\n    ph: Number(msg.payload.ph || 6.2),\n    co2: Number(msg.payload.co2 || 650),\n    rack_level: Number(msg.payload.rack_level || 2),\n    tray_position: Number(msg.payload.tray_position || 3),\n    plant_density: Number(msg.payload.plant_density || 0.75),\n    month: Number(msg.payload.month || 6),\n    hour: Number(msg.payload.hour || 12)\n};\n\nreturn msg;\n",
+    "wires": [
+      [
+        "http_request"
+      ]
+    ]
+  },
+  {
+    "id": "http_request",
+    "type": "http request",
+    "name": "POST farming API",
+    "method": "POST",
+    "ret": "obj",
+    "url": "http://127.0.0.1:5000/predict_vertical_farming",
+    "wires": [
+      [
+        "function_after"
+      ]
+    ]
+  },
+  {
+    "id": "function_after",
+    "type": "function",
+    "name": "Parse ML actions",
+    "func": "// Node-RED function node AFTER HTTP request\n// This prepares API result values for dashboard widgets or GPIO control.\n\nlet result = msg.payload;\nlet actions = result.actions || {};\n\nmsg.payload = {\n    condition_mode: result.condition_mode,\n    cluster: result.cluster,\n    fan: actions.fan,\n    misting: actions.misting,\n    irrigation_level: actions.irrigation_level,\n    irrigation_seconds: actions.irrigation_seconds,\n    led_level: actions.led_level,\n    nutrient_pump: actions.nutrient_pump,\n    phone_alert: actions.phone_alert,\n    risk_scores: result.risk_scores,\n    confidence: result.confidence\n};\n\nreturn msg;\n",
+    "wires": [
+      [
+        "debug_result"
+      ]
+    ]
+  },
+  {
+    "id": "debug_result",
+    "type": "debug",
+    "name": "ML result",
+    "active": true,
+    "complete": "payload"
+  }
+]

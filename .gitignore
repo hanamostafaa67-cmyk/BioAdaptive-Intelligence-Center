@@ -1,0 +1,13 @@
+venv/
+.env
+*.env
+__pycache__/
+*.pyc
+.streamlit/cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+*.log
+*.mp4
+*.mov
+*.avi

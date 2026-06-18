@@ -1,0 +1,21 @@
+{
+  "selected_model": "Random Forest",
+  "validation": "strict unseen-days holdout",
+  "feature_set": "strict_no_solar_score",
+  "selection_reason": "Best strict validation performance and more robust than a single Decision Tree.",
+  "labels": ["open", "balanced", "shaded", "closed"],
+  "selected_metrics": {
+    "model": "Random Forest",
+    "accuracy": 0.9801980198019802,
+    "weighted_f1": 0.9800960594780707,
+    "weighted_precision": 0.9808732100705978,
+    "weighted_recall": 0.9801980198019802,
+    "correct_predictions": 198,
+    "test_rows": 202
+  },
+  "confusion_matrix": [[27, 2, 0, 0], [0, 45, 0, 0], [0, 0, 76, 0], [0, 0, 2, 50]],
+  "models_compared": ["Decision Tree", "Random Forest", "Gradient Boosting", "KNN", "Logistic Regression", "SVM"],
+  "explainability_reference": "Decision Tree",
+  "leakage_note": "solar_score directly defines the target bands, so the final result excludes it.",
+  "day_features": ["day", "day_of_year", "day_sin", "day_cos"]
+}

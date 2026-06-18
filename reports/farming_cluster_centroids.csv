@@ -1,0 +1,8 @@
+condition_mode,temperature,humidity,soil_moisture,light_lux,radiation,water_level,ec_salinity,ph,co2,interpretation
+normal_growth,25.01,61.97,59.18,10579.18,387.07,71.05,1.6,6.21,648.86,Normal Growth: balanced readings
+heat_stress,35.16,49.03,47.32,10800.23,697.62,71.8,1.57,6.22,654.64,Heat Stress: high temperature + high radiation
+dry_soil,28.96,61.97,23.57,10695.91,375.86,59.85,1.56,6.21,661.85,Dry Soil: low soil moisture
+low_light,25.13,67.17,58.68,3626.12,199.35,72.77,1.66,6.16,643.05,Low Light: low light_lux
+high_salinity,25.04,63.29,50.17,10383.93,370.26,71.04,3.71,6.61,651.12,High Salinity: high EC/salinity
+high_humidity,23.01,84.82,60.2,10407.04,382.26,71.88,1.59,6.14,768.47,High Humidity: high humidity
+low_water,24.88,61.44,42.85,10337.17,411.96,18.18,1.55,6.19,651.52,Low Water: low water level
